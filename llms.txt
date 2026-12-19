@@ -1,0 +1,38 @@
+# rs-gamecontroller
+
+> Zero-dependency Rust gamepad library with a platform-neutral state engine. Before/on/after hooks for 17 buttons and two analog sticks, deadzone filtering, PS2/PS3 remapping, an external input bridge, a hardware-free virtual simulator and a key-code driven keyboard simulator. Adapters for the Linux joystick API and Windows XInput.
+
+- Crate: `rs-gamecontroller` on crates.io (library `rs_gamecontroller`), Rust 1.75+, no dependencies
+- License: ISC
+
+## Install
+
+```toml
+[dependencies]
+rs-gamecontroller = "0.1"
+```
+
+## Core concepts
+
+- Buttons: A B X Y L1 R1 L2 R2 Select Start L3 R3 Up Down Left Right Menu. Sticks: Stick::Left, Stick::Right.
+- `before` fires once on press, `on_button`/`on_stick` fire on every poll while active, `after` fires once on release.
+- Panics inside hooks are caught and reported through the gamepad's error handler; they never stop other hooks.
+- There is no background thread: call `Manager::poll()` once per frame.
+
+## API summary
+
+- Manager: new(adapter), with_default_adapter, on_connect, on_disconnect, remove_listener, gamepad, gamepad_mut, indexes, create_external_gamepad, push_external_state, remove_external_gamepad, simulate_connect, simulate_disconnect, vibrate, poll, close
+- Gamepad: before, on_button, on_stick, after, off, remove, set_mapping, vibrate, set_vibration_handler, press_virtual_button, move_virtual_stick, set_named_state, release_all, update
+- KeyboardSimulator: new, key_down, key_up, release_all
+- Adapters: adapters::linux::LinuxJoystickAdapter, adapters::xinput::XInputAdapter (Windows only), or implement the Adapter trait
+
+## Limits
+
+- No macOS adapter: use the external bridge or the simulator.
+- The Linux adapter assumes the Xbox (xpad) joystick numbering; use set_mapping for other controllers.
+- The connection type (USB, Bluetooth) is not visible to the library.
+
+## Links
+
+- [README](https://github.com/professorvt/rs-gamecontroller#readme)
+- [Issues](https://github.com/professorvt/rs-gamecontroller/issues)

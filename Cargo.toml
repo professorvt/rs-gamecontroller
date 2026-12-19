@@ -1,0 +1,28 @@
+[package]
+name = "rs-gamecontroller"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Zero-dependency gamepad library: before/on/after hooks, deadzone, PS2/PS3 remapping, external input bridge and a hardware-free simulator."
+license = "ISC"
+readme = "README.md"
+repository = "https://github.com/professorvt/rs-gamecontroller"
+homepage = "https://github.com/professorvt/rs-gamecontroller"
+documentation = "https://docs.rs/rs-gamecontroller"
+authors = ["gamingprofessor"]
+keywords = ["gamepad", "joystick", "controller", "xbox", "dualsense"]
+categories = ["game-development", "hardware-support"]
+include = ["src/**/*", "tests/**/*", "Cargo.toml", "README.md", "LICENSE", "llms.txt", "CHANGELOG.md"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
